@@ -48,6 +48,42 @@ docker run -d --name frontend --network demo-net -p 8080:80 demo-frontend:1.0
 - API: http://localhost:3000/api/messages  
 - صفحه: http://localhost:8080  
 
+### ورود به داخل کانتینر (`docker exec`)
+
+```powershell
+# شل تعاملی داخل backend
+docker exec -it backend sh
+
+# شل تعاملی داخل frontend
+docker exec -it frontend sh
+```
+
+داخل کانتینر چند دستور مفید:
+
+```sh
+pwd
+ls -la
+hostname
+printenv
+ps
+exit
+```
+
+بدون ورود کامل، یک دستور مستقیم بزن:
+
+```powershell
+# نسخه Node داخل backend
+docker exec backend node --version
+
+# تست API از داخل همان شبکه Docker
+docker exec backend wget -qO- http://127.0.0.1:3000/health
+docker exec frontend wget -qO- http://backend:3000/api/messages
+
+# لاگ کانتینرها
+docker logs backend
+docker logs -f frontend
+```
+
 پاک‌سازی:
 
 ```powershell
@@ -73,6 +109,31 @@ kubectl apply -f .\k8s\app.yaml
 kubectl get pods
 minikube service frontend --url
 ```
+
+### دیدن لاگ Podها
+
+```powershell
+# لیست Podها (اسم دقیق هر Pod را اینجا می‌بینی)
+kubectl get pods
+
+# لاگ از روی Deployment
+kubectl logs deploy/backend
+kubectl logs deploy/frontend
+
+# دنبال کردن لاگ زنده (مثل tail -f)
+kubectl logs -f deploy/backend
+kubectl logs -f deploy/frontend
+
+# فقط آخرین ۵۰ خط
+kubectl logs deploy/backend --tail=50
+kubectl logs deploy/frontend --tail=50
+
+# لاگ یک Pod خاص (اسم را از kubectl get pods بردار)
+kubectl logs backend-xxxxx
+kubectl logs frontend-xxxxx
+```
+
+اگر صفحه باز می‌شود ولی پیام API نمی‌آید، معمولاً لاگ `frontend` خطای `connect() failed` یا `502` نشان می‌دهد.
 
 ---
 
