@@ -1,32 +1,48 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>docker و kubernetes دموی ساده</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دموی Docker و Kubernetes</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      max-width: 480px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      line-height: 1.7;
+    }
+    button {
+      padding: 0.6rem 1.2rem;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: #f4f4f4;
+      border-radius: 6px;
+    }
+  </style>
 </head>
-
 <body>
-    <h1>دموی docker و kubernetes</h1>
-    <button onclick="loadMessage()">گرفتن پیام از backend</button>
-    <p id="result">برای دریافت پیام از backend کلیک کنید</p>
+  <h1>دموی Docker و Kubernetes</h1>
+  <p>یک صفحه ساده که پیام را از backend می‌گیرد.</p>
+  <button onclick="loadMessage()">گرفتن پیام از backend</button>
+  <p id="result">برای دریافت پیام کلیک کنید</p>
 
-    <script>
-        async function loadMessage() {
-            const result = document.getElementById('result');
-            result.textContent = 'در حال دریافت ...'
-
-            try {
-                const response = await fetch('/api/messages')
-                const data = await response.json()
-                result.textContent = data.message
-            } catch (error) {
-                result.textContent = 'خطا در دریافت پیام'
-            }
-        }
-    </script>
-
+  <script>
+    async function loadMessage() {
+      const result = document.getElementById('result')
+      result.textContent = 'در حال دریافت...'
+      try {
+        const response = await fetch('/api/messages')
+        const data = await response.json()
+        result.textContent = data.message
+      } catch {
+        result.textContent = 'خطا در دریافت پیام'
+      }
+    }
+  </script>
 </body>
-
 </html>
